@@ -1,0 +1,22 @@
+{% extends 'user/student/student_navbar.html' %}
+{% block title %} My Courses {% endblock %}
+{% block body %}
+<div class="container p-5">
+    <h2 class="hed-color mb-4">My Courses</h2>
+    <table class="table table-hover">
+        <thead><tr><th>#</th><th>Course</th><th>Teacher</th><th>Description</th></tr></thead>
+        <tbody>
+        {% for course in courses %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ course.course_name }}</td>
+            <td>{% if course.teacher %}{{ course.teacher.teacherprofile.full_name|default:course.teacher.username }}{% else %}-{% endif %}</td>
+            <td>{{ course.description }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted">You are not registered in any course yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
